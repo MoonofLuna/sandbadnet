@@ -1,0 +1,48 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      # android/ here was hand-written rather than produced by a live
+      # `flutter create` (see README.md), so the actual Gradle wrapper
+      # executable (gradlew / gradlew.bat / gradle-wrapper.jar) was never
+      # generated — only gradle-wrapper.properties, which just names the
+      # Gradle version, is committed. Install that exact Gradle version and
+      # use it once to generate the wrapper before Flutter's build tries to
+      # invoke android/gradlew.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Generate the Gradle wrapper
+        working-directory: android
+        run: |
+          gradle wrapper --gradle-version 8.7 --distribution-type all
+          chmod +x gradlew
+
+      - run: flutter pub get
+
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sandbadnet-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

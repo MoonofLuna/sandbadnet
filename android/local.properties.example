@@ -1,0 +1,5 @@
+# Copy this file to android/local.properties (which is gitignored) and fill
+# in paths for your machine, e.g.:
+#
+# sdk.dir=/Users/you/Library/Android/sdk
+# flutter.sdk=/Users/you/dev/flutter

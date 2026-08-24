@@ -1,0 +1,41 @@
+name: sandbadnet
+description: A modern Xray-core VPN client for Android that imports vless/vmess/trojan/ss links, raw configs, subscriptions and QR codes.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Xray-core backend for Android (VpnService + libxray bindings).
+  # See README.md for why this is pinned and what it expects from Android/Gradle setup.
+  flutter_v2ray_client: ^2.0.0
+
+  # UI / fonts matching the Sandbadnet design (Bricolage Grotesque, Hanken Grotesk, JetBrains Mono).
+  google_fonts: ^6.2.1
+
+  # State management.
+  provider: ^6.1.2
+
+  # Persistence for saved servers, settings and the last-used server id.
+  shared_preferences: ^2.3.2
+
+  # Subscription fetching.
+  http: ^1.2.2
+
+  # QR import.
+  mobile_scanner: ^5.2.3
+
+  # Small stable ids for imported servers.
+  uuid: ^4.4.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

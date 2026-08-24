@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mirrors lib/theme/app_theme.dart so the launch/splash background
+         matches the in-app background instead of flashing white/black. -->
+    <color name="sandbadnet_ink">#15120F</color>
+</resources>
